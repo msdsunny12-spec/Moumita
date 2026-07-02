@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Moumita ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9ecf,#ffd6e7);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+width:90%;
+max-width:420px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+h1{
+color:#ff4081;
+margin-bottom:15px;
+}
+
+p{
+font-size:20px;
+margin:20px 0;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+}
+
+.yes{
+background:#ff4081;
+color:white;
+}
+
+.no{
+background:#555;
+color:white;
+position:relative;
+}
+
+.option{
+display:block;
+width:100%;
+margin:10px 0;
+background:#ff6fa5;
+color:white;
+}
+
+#heart{
+position:fixed;
+font-size:25px;
+animation:fall 4s linear infinite;
+pointer-events:none;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Hi Moumita ❤️</h1>
+
+<p id="question">
+Ready for a small Love Challenge? 😁
+</p>
+
+<div id="buttons">
+<button class="yes" onclick="next()">Start ❤️</button>
+</div>
+
+</div>
+
+<script>
+
+const data=[
+
+{
+q:"🍫 Amar sathe chocolate share korbe?",
+a:["Always 😍","No 😒"],
+correct:0
+},
+
+{
+q:"🤔 Amar kon jinis ta beshi bhalo lage?",
+a:["Smile 😊","Care ❤️","Paglami 🤪","Sobgulo 😍"],
+correct:3
+},
+
+{
+q:"😜 Jodi ami rag kori?",
+a:["Ice cream khawabe 🍦","Ignore korbe 😶","Joriye dhorbe 🤗"],
+correct:2
+},
+
+{
+q:"💍 Lifetime amar sathe thakbe?",
+final:true
+}
+
+];
+
+let i=0;
+
+function next(){
+
+if(i>=data.length){
+finish();
+return;
+}
+
+let d=data[i];
+
+if(d.final){
+
+document.getElementById("question").innerHTML=
+"❤️ Moumita... Do You Love Me? ❤️";
+
+document.getElementById("buttons").innerHTML=`
+<button class="yes" onclick="finish()">YES 💖</button>
+<button class="no" id="noBtn">NO 😜</button>
+`;
+
+let no=document.getElementById("noBtn");
+
+no.onmouseover=()=>{
+let x=Math.random()*250-120;
+let y=Math.random()*180-90;
+no.style.transform=`translate(${x}px,${y}px)`;
+}
+
+i++;
+return;
+}
+
+let html="";
+
+d.a.forEach((x,index)=>{
+html+=`<button class="option" onclick="answer(${index})">${x}</button>`;
+});
+
+document.getElementById("question").innerHTML=d.q;
+document.getElementById("buttons").innerHTML=html;
+
+}
+
+function answer(index){
+
+if(index===data[i].correct){
+
+alert("Correct 😍❤️");
+
+}else{
+
+alert("Oops 😂 Wrong Answer");
+
+}
+
+i++;
+next();
+
+}
+
+function finish(){
+
+document.querySelector(".card").innerHTML=`
+<h1>Yayyyyy ❤️🥹</h1>
+
+<p>
+Ami jantam tumi <b>YES</b> e click korbei. ❤️<br><br>
+
+You are officially my favourite person. 🌸<br><br>
+
+<b>I Love You Moumita ❤️</b><br><br>
+
+— Shovan
+</p>
+`;
+
+setInterval(createHeart,180);
+
+}
+
+function createHeart(){
+
+let h=document.createElement("div");
+
+h.id="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(20+Math.random()*20)+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},4000);
+
+}
+
+</script>
+
+</body>
+</html>
